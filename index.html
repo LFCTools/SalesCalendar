@@ -1,392 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales Calendar</title>
-    <style>
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-            background-color: #0a0a0a; 
-            color: #e0e0e0;
-            display: flex; 
-            justify-content: center; 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-        }
-
-        /* App Container (Mimics Mobile Screen) */
-        .app-container {
-            width: 100%;
-            max-width: 450px;
-            background-color: #121212;
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Top Navigation Bar */
-        .top-nav {
-            display: flex;
-            justify-content: center; 
-            align-items: center;
-            padding: 15px 20px;
-            background-color: #1a1a1a;
-            border-bottom: 1px solid #2a2a2a;
-        }
-
-        .nav-logo {
-            height: 35px;
-        }
-
-        /* Header Section */
-        .header-section {
-            padding: 20px 20px 10px 20px;
-        }
-
-        .header-title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-        }
-
-        h1 {
-            color: #ffffff;
-            font-size: 20px;
-            font-weight: 400;
-            margin: 0;
-            letter-spacing: 0.5px;
-        }
-
-        .info-icon {
-            color: #888;
-            font-size: 18px;
-            border: 1px solid #888;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-style: italic;
-            font-family: serif;
-        }
-
-        .subtitle {
-            color: #999;
-            font-size: 13px;
-            margin: 0;
-        }
-
-        /* Instructions Section */
-        .instructions-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 10px 20px 20px 20px;
-        }
-
-        .instruction-box {
-            padding: 12px 15px;
-            border-radius: 6px;
-            font-size: 13px;
-            line-height: 1.4;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .instruction-box.apple {
-            background-color: #ffffff;
-            color: #111111;
-        }
-
-        .instruction-box.android {
-            background-color: #4285F4;
-            color: #ffffff;
-        }
-
-        .instruction-box.warning {
-            background-color: #222222;
-            color: #dddddd;
-            border-left: 3px solid #FBE122;
-        }
-        
-        .instruction-box.warning strong {
-            color: #FBE122;
-        }
-
-        /* 2-Column Grid Layout */
-        .grid-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            padding: 0 20px 30px 20px;
-        }
-
-        /* Individual Cards */
-        .card {
-            background-color: #1e1e1e;
-            border-radius: 10px;
-            padding: 18px 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            border: 1px solid #2a2a2a;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            animation: fadeInUp 0.4s ease-out both;
-        }
-
-        /* Layout Helpers */
-        .centered-top {
-            grid-column: 1 / -1; 
-            justify-self: center; 
-            width: calc(50% - 7.5px); 
-        }
-
-        .full-width {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            justify-content: space-between;
-            padding: 15px 20px;
-        }
-
-        /* Animation Delays */
-        .delay-1 { animation-delay: 0.05s; }
-        .delay-2 { animation-delay: 0.1s; }
-        .delay-3 { animation-delay: 0.15s; }
-        .delay-4 { animation-delay: 0.2s; }
-        .delay-5 { animation-delay: 0.25s; }
-        .delay-6 { animation-delay: 0.3s; }
-        .delay-7 { animation-delay: 0.35s; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Logos */
-        .comp-logo {
-            height: 38px;
-            margin-bottom: 12px;
-            object-fit: contain;
-        }
-
-        /* Container for multiple logos side-by-side */
-        .dual-logo-container {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .dual-logo-container .comp-logo {
-            margin-bottom: 0; 
-        }
-
-        /* Inverts dark logos to white for dark mode */
-        .filter-white {
-            filter: brightness(0) invert(1);
-        }
-
-        /* Text inside cards */
-        .comp-name {
-            font-size: 13px;
-            color: #ff8a8a; 
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        .comp-type {
-            font-size: 15px;
-            color: #ffffff;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        /* Divider inside card */
-        .card-divider {
-            width: 100%;
-            height: 1px;
-            background-color: #2a2a2a;
-            margin-bottom: 12px;
-        }
-
-        /* Buttons layout inside cards */
-        .btn-group {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: auto;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 8px 0;
-            border-radius: 4px;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-            text-align: center;
-            transition: opacity 0.2s;
-            box-sizing: border-box;
-        }
-
-        .btn:hover { opacity: 0.8; }
-
-        .btn-apple {
-            background-color: #2c2c2e;
-            color: #ffffff;
-            border: 1px solid #ffffff; 
-        }
-
-        .btn-google {
-            background-color: #4285F4;
-            color: #ffffff;
-            border: 1px solid #4285F4;
-        }
-
-        /* Support Button */
-        .btn-support {
-            background-color: #FBE122;
-            color: #111;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: bold;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101012">
+<title>Sales calendar | thestaffs.red</title>
+<meta name="description" content="Liverpool FC ticket sale dates, straight into your phone's calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101012;color:#f5f5f3;font-family:Barlow,system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:18px}
+a{color:#f0707f}
+.home{font-size:14px;font-weight:600;text-decoration:none;align-self:flex-start}
+h1{margin:0;font:800 clamp(46px,14vw,60px)/.92 'Barlow Condensed',sans-serif;text-transform:uppercase}
+h1 span{color:#e0374d}
+p{margin:0}
+.lead{font-size:16px;line-height:1.4;color:#c9c9c6}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;background:#1d1d21;border-radius:14px}
+.switch i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:#c8102e;border-radius:10px;transition:transform .28s cubic-bezier(.3,.7,.2,1)}
+.switch.android i{transform:translateX(100%)}
+.switch button{position:relative;height:44px;border:0;background:none;color:#fff;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
+.help{font-size:14px;line-height:1.4;color:#c9c9c6;min-height:40px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;background:#1d1d21;border-radius:16px;animation:up .45s ease-out both}
+li div{flex:1}
+h2{margin:0;font:700 23px/1.1 'Barlow Condensed',sans-serif}
+li p{font-size:13px;color:#a9a9a6}
+.add{display:flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#c8102e;color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s,filter .15s}
+.add:hover{filter:brightness(1.15)}.add:active{transform:scale(.95)}
+.note{font-size:13px;line-height:1.45;color:#a9a9a6}
+.support{font-size:14px;font-weight:600;align-self:flex-start}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-    <div class="app-container">
-        
-        <!-- Mock App Navigation -->
-        <div class="top-nav">
-            <img src="https://images.fotmob.com/image_resources/logo/teamlogo/8650.png" alt="LFC Crest" class="nav-logo">
-        </div>
-
-        <!-- Header -->
-        <div class="header-section">
-            <div class="header-title-row">
-                <h1>Sales Calendar</h1>
-                <div class="info-icon">i</div>
-            </div>
-            <p class="subtitle">Select your device to sync schedules</p>
-        </div>
-
-        <!-- Clarified Instructions -->
-        <div class="instructions-container">
-            <div class="instruction-box apple">
-                <strong>iPhone:</strong> Tap the iPhone button on any card below, then simply hit "Subscribe" when prompted.
-            </div>
-            <div class="instruction-box android">
-                <strong>Android:</strong> Requires Gmail. Tap the Android button below, then click <strong>+ Google Calendar</strong> in the bottom right corner of the next screen.
-            </div>
-            <div class="instruction-box warning">
-                <strong>🔔 Notifications:</strong> Calendar apps often mute notifications for new subscriptions by default. To get remindeders and alerts, you may need to go into your calendar app's settings and manually add a default alert time to each calendar you subscribe to below. Unfortunately we can't set this at our end.
-            </div>
-        </div>
-
-        <!-- 2-Column Grid -->
-        <div class="grid-container">
-
-            <!-- Premier League Home -->
-            <div class="card delay-1">
-                <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/47.png" alt="Premier League" class="comp-logo filter-white">
-                <div class="comp-name">Premier League</div>
-                <div class="comp-type">Home</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/91735aec13394656ff8c88171670880acc356cd77f6fa4ce427b020169b3d6d7%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=91735aec13394656ff8c88171670880acc356cd77f6fa4ce427b020169b3d6d7%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Premier League Away -->
-            <div class="card delay-2">
-                <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/47.png" alt="Premier League" class="comp-logo filter-white">
-                <div class="comp-name">Premier League</div>
-                <div class="comp-type">Away</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/1a071719185ce8afea443395be8df4652ca0e30b7f905ed9ef9cd87b4f15f553%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=1a071719185ce8afea443395be8df4652ca0e30b7f905ed9ef9cd87b4f15f553%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Champions League Home -->
-            <div class="card delay-3">
-                <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/42.png" alt="UEFA Champions League" class="comp-logo filter-white">
-                <div class="comp-name">European</div>
-                <div class="comp-type">Home</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/0f057157b5311b675dc7a045628d7bec4be520826ff1b837939585bfa9b4f6ce%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=0f057157b5311b675dc7a045628d7bec4be520826ff1b837939585bfa9b4f6ce%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Champions League Away -->
-            <div class="card delay-4">
-                <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/42.png" alt="UEFA Champions League" class="comp-logo filter-white">
-                <div class="comp-name">European</div>
-                <div class="comp-type">Away</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/c1759ef5eb8eeadc87cc1c15c9055c302346db0df1e0bbd5bce2acbd0762289c%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=c1759ef5eb8eeadc87cc1c15c9055c302346db0df1e0bbd5bce2acbd0762289c%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Domestic Cups Home -->
-            <div class="card delay-5">
-                <div class="dual-logo-container">
-                    <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/132.png" alt="FA Cup" class="comp-logo">
-                    <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/133.png" alt="League Cup" class="comp-logo">
-                </div>
-                <div class="comp-name">Domestic Cup</div>
-                <div class="comp-type">Home</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/39e01746b9e844c67b3e3ba17ad25a35ab0298860627dea56b89a6f5b3569193%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=39e01746b9e844c67b3e3ba17ad25a35ab0298860627dea56b89a6f5b3569193%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Domestic Cups Away -->
-            <div class="card delay-6">
-                <div class="dual-logo-container">
-                    <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/132.png" alt="FA Cup" class="comp-logo">
-                    <img src="https://images.fotmob.com/image_resources/logo/leaguelogo/133.png" alt="League Cup" class="comp-logo">
-                </div>
-                <div class="comp-name">Domestic Cup</div>
-                <div class="comp-type">Away</div>
-                <div class="card-divider"></div>
-                <div class="btn-group">
-                    <a href="webcal://calendar.google.com/calendar/ical/d35a462deccdafd12ff994badea7efa748104d0709ede374efdfe3b80ba3eb32%40group.calendar.google.com/public/basic.ics" class="btn btn-apple">iPhone</a>
-                    <a href="https://calendar.google.com/calendar/embed?src=d35a462deccdafd12ff994badea7efa748104d0709ede374efdfe3b80ba3eb32%40group.calendar.google.com" class="btn btn-google">Android</a>
-                </div>
-            </div>
-
-            <!-- Support / Buy Me a Coffee -->
-            <div class="card full-width delay-7">
-                <div style="text-align: left;">
-                    <div style="font-weight: 600; font-size: 14px; color: #fff;">Support the Project</div>
-                    <div style="font-size: 12px; color: #888; margin-top: 3px;">Help keep the tools running</div>
-                </div>
-                <a href="https://buymeacoffee.com/lfctools" target="_blank" class="btn-support">Support the Tools</a>
-            </div>
-
-        </div>
-    </div>
-
+<main>
+<a class="home" href="https://thestaffs.red/">thestaffs.red</a>
+<h1>Never miss<br><span>a sale.</span></h1>
+<p class="lead">Ticket sale dates, straight into your phone's calendar.</p>
+<div class="switch" role="group" aria-label="Your phone"><i></i><button type="button" data-p="ios" aria-pressed="true">iPhone</button><button type="button" data-p="android" aria-pressed="false">Android</button></div>
+<p class="help" aria-live="polite">Tap Add, then Subscribe.</p>
+<ul>
+<li style="animation-delay:0ms"><div><h2>Premier League</h2><p>Home</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/91735aec13394656ff8c88171670880acc356cd77f6fa4ce427b020169b3d6d7%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/91735aec13394656ff8c88171670880acc356cd77f6fa4ce427b020169b3d6d7%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=91735aec13394656ff8c88171670880acc356cd77f6fa4ce427b020169b3d6d7%40group.calendar.google.com" aria-label="Add Premier League Home">Add</a></li>
+<li style="animation-delay:50ms"><div><h2>Premier League</h2><p>Away</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/1a071719185ce8afea443395be8df4652ca0e30b7f905ed9ef9cd87b4f15f553%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/1a071719185ce8afea443395be8df4652ca0e30b7f905ed9ef9cd87b4f15f553%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=1a071719185ce8afea443395be8df4652ca0e30b7f905ed9ef9cd87b4f15f553%40group.calendar.google.com" aria-label="Add Premier League Away">Add</a></li>
+<li style="animation-delay:100ms"><div><h2>Europe</h2><p>Home</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/0f057157b5311b675dc7a045628d7bec4be520826ff1b837939585bfa9b4f6ce%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/0f057157b5311b675dc7a045628d7bec4be520826ff1b837939585bfa9b4f6ce%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=0f057157b5311b675dc7a045628d7bec4be520826ff1b837939585bfa9b4f6ce%40group.calendar.google.com" aria-label="Add Europe Home">Add</a></li>
+<li style="animation-delay:150ms"><div><h2>Europe</h2><p>Away</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/c1759ef5eb8eeadc87cc1c15c9055c302346db0df1e0bbd5bce2acbd0762289c%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/c1759ef5eb8eeadc87cc1c15c9055c302346db0df1e0bbd5bce2acbd0762289c%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=c1759ef5eb8eeadc87cc1c15c9055c302346db0df1e0bbd5bce2acbd0762289c%40group.calendar.google.com" aria-label="Add Europe Away">Add</a></li>
+<li style="animation-delay:200ms"><div><h2>Domestic cups</h2><p>Home</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/39e01746b9e844c67b3e3ba17ad25a35ab0298860627dea56b89a6f5b3569193%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/39e01746b9e844c67b3e3ba17ad25a35ab0298860627dea56b89a6f5b3569193%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=39e01746b9e844c67b3e3ba17ad25a35ab0298860627dea56b89a6f5b3569193%40group.calendar.google.com" aria-label="Add Domestic cups Home">Add</a></li>
+<li style="animation-delay:250ms"><div><h2>Domestic cups</h2><p>Away</p></div><a class="add" href="webcal://calendar.google.com/calendar/ical/d35a462deccdafd12ff994badea7efa748104d0709ede374efdfe3b80ba3eb32%40group.calendar.google.com/public/basic.ics" data-ios="webcal://calendar.google.com/calendar/ical/d35a462deccdafd12ff994badea7efa748104d0709ede374efdfe3b80ba3eb32%40group.calendar.google.com/public/basic.ics" data-android="https://calendar.google.com/calendar/embed?src=d35a462deccdafd12ff994badea7efa748104d0709ede374efdfe3b80ba3eb32%40group.calendar.google.com" aria-label="Add Domestic cups Away">Add</a></li>
+</ul>
+<p class="note">No reminders? Set a default alert for each calendar in your calendar app's settings.</p>
+<a class="support" href="https://buymeacoffee.com/lfctools" target="_blank" rel="noopener">Support the tools</a>
+</main>
+<script>
+(function(){
+var box=document.querySelector('.switch'),help=document.querySelector('.help');
+function pick(p){
+box.classList.toggle('android',p==='android');
+box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)});
+document.querySelectorAll('.add').forEach(function(a){a.href=a.dataset[p]});
+help.textContent=p==='ios'?'Tap Add, then Subscribe.':'Needs Gmail. Tap Add, then "+ Google Calendar" at the bottom right.';
+}
+box.addEventListener('click',function(e){var p=e.target.dataset.p;if(p){pick(p);try{localStorage.setItem('phone',p)}catch(_){}}});
+var saved;try{saved=localStorage.getItem('phone')}catch(_){}
+pick(saved==='ios'||saved==='android'?saved:/android/i.test(navigator.userAgent)?'android':'ios');
+})();
+</script>
 </body>
 </html>
